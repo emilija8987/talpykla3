@@ -6,6 +6,7 @@
 #include <chrono>
 #include <algorithm>
 #include <list>
+#include <limits>
 #include "studentas.h"
 #include "pagalbine.h"
 
@@ -54,11 +55,6 @@ void apdorotiIrIsrasytiGrupe(Container &grupe)
     Container vargsiukai;
     Container kietiakiai;
     dalinti1Strategija(grupe, vargsiukai, kietiakiai);
-
-    std::cout << "\n--- Vargsiukai ---\n";
-    isvestiIEkrana(vargsiukai);
-    std::cout << "\n--- Kietiakiai ---\n";
-    isvestiIEkrana(kietiakiai);
 
     irasytiIFaila("vargsiukai.txt", vargsiukai);
     irasytiIFaila("kietiakiai.txt", kietiakiai);
@@ -371,6 +367,12 @@ int main()
     {
         demonstruotiKlasesVeikima();
     }
+
+
+    std::cout << "\nPaspauskite Enter, kad uzdarytumete langa...";
+    std::cin.clear();
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    std::cin.get();
 
     return 0;
 }
